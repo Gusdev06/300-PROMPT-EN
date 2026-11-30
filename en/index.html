@@ -2057,6 +2057,9 @@
   </style>
 
 
+  <!-- A/B "landing honesta" (30/11, TKT-433): 2º teste, independente do C12. 50/50 por visitante (localStorage), variante em src (ab_honesta_a|b) no checkout; QA ?honesta=a|b. Desligar = MODO 'a' em /shared/ab-honesta.js. Sem o script, fica a A. A linha do pagamento único da A fica intacta (a PR #36 mexe na linha de cima) e some na B pela regra do hero. -->
+  <style>html:not(.hon-b) [data-hon="b"],html.hon-b [data-hon="a"],html.hon-b section.hero .text-center>p+p:not([data-hon]){display:none!important}</style>
+  <script src="/shared/ab-honesta.js?v=hon1" data-pagina="pg-en" data-endpoint="https://funis-production.up.railway.app/ab/honesta"></script>
 </head>
 
 <body>
@@ -2087,6 +2090,7 @@
       <div class="text-center" style="margin-bottom:8px">
         <p style="font-size:1rem;font-weight:700;margin-bottom:4px;line-height:1.4">Black November: Full pack <span style="color:#00AFF0;font-weight:900;font-size:1.3rem">$12.99</span> <span style="color:#999;font-weight:600">(was <s style="color:hsl(0,84%,60%)">$39</s>)</span> &middot; <span style="color:#00AFF0;font-weight:900">+2,000 bonus credits</span></p>
         <p style="color:#9acbe6;font-size:.8rem;margin-bottom:14px">One-time payment · Instant access · 7-day guarantee</p>
+        <p data-hon="b" style="color:#9acbe6;font-size:.8rem;margin-bottom:14px">One-time payment for the pack · Instant access · 7-day guarantee</p>
         <a href="#offer" class="cta-btn">UNLOCK MY AI MODEL NOW →</a>
       </div>
       <div class="reveal from-up" data-delay="200">
@@ -2150,7 +2154,7 @@
         <div
           style="background:linear-gradient(135deg,rgba(0,175,240,.1),rgba(0,175,240,.05));border-left:3px solid #00AFF0;border-radius:8px;padding:16px;text-align:left">
           <p style="font-size:.9rem;font-weight:700;color:#fff;margin-bottom:4px">The problem was never the AI. It was that you were using the censored AIs and the wrong prompts.</p>
-          <p style="font-size:.8rem;color:#b3b3b3">With the right UNCENSORED AI + the proven prompts, you generate your hyper-realistic +18 model with the same face every time, ready for Fanvue, OnlyFans, Privacy and Fansly — without paying a subscription and without ever showing your face.</p>
+          <p style="font-size:.8rem;color:#b3b3b3">With the right UNCENSORED AI + the proven prompts, you generate your hyper-realistic +18 model with the same face every time, ready for Fanvue, OnlyFans, Privacy and Fansly — <span data-hon="a">without paying a subscription</span><span data-hon="b">no subscription needed to start,</span> and without ever showing your face.</p>
         </div>
       </div>
     </div>
@@ -2514,8 +2518,8 @@
             <div class="info">
               <h3><span>BONUS 3: COMPLETE TUTORIAL OF THE UNCENSORED AI</span></h3>
               <p>Step-by-step video: how to build your +18 model from scratch, keep the same face and body in every
-                generation, generate PPV packs in series and upload them to Fanvue, OnlyFans, Privacy or Fansly. All
-                free, without paying a subscription to any tool — and without anyone knowing it's you behind it.</p>
+                generation, generate PPV packs in series and upload them to Fanvue, OnlyFans, Privacy or Fansly. <span data-hon="a">All
+                free, without paying a subscription to any tool</span><span data-hon="b">300+ prompts plus 38 free generations on The AI Model Lab to get started, then credits if you want more</span> — and without anyone knowing it's you behind it.</p>
               <div class="prices"><span class="old">$13 USD</span><span class="free">FREE</span></div>
             </div>
           </div>
@@ -2661,7 +2665,7 @@
                 <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
                     <path d="M20 6L9 17l-5-5" />
                   </svg></div>
-                <p><strong>Access to the UNCENSORED AI</strong> 🔥</p>
+                <p><span data-hon="a"><strong>Access to the UNCENSORED AI</strong></span><span data-hon="b"><strong>38 free generations on The AI Model Lab</strong>, the UNCENSORED AI</span> 🔥</p>
               </div>
               <div class="offer-item">
                 <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
@@ -2821,9 +2825,9 @@
         </details>
         <details class="faq-item">
           <summary>Do I need to pay a subscription to any AI?</summary>
-          <div class="answer">No. The UNCENSORED AI we use is free (it has a generous free plan). In the tutorial we
+          <div class="answer"><span data-hon="a">No. The UNCENSORED AI we use is free (it has a generous free plan). In the tutorial we
             show you how to access it step by step, how many daily generations you can do and how to scale up if you
-            want more volume. You don't need Midjourney, Leonardo or any expensive subscription.</div>
+            want more volume. You don't need Midjourney, Leonardo or any expensive subscription.</span><span data-hon="b">No subscription needed to start: your purchase includes 38 free generations on The AI Model Lab, our uncensored platform, with the same email. After that, if you want more, you buy credits or a plan.</span></div>
         </details>
         <details class="faq-item">
           <summary>Is this legal? Is it deepfake?</summary>
