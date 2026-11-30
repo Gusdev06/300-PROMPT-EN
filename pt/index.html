@@ -2051,6 +2051,9 @@
     }
     html{overflow-x:clip}body{overflow-x:hidden;overflow-x:clip}
   </style>
+  <!-- A/B "landing honesta" (30/11, TKT-433): 2º teste, independente do C12. 50/50 por visitante (localStorage), variante em src (ab_honesta_a|b) no checkout; QA ?honesta=a|b. Desligar = MODO 'a' em /shared/ab-honesta.js. Sem o script, fica a A. A linha do pagamento único da A fica intacta (a PR #36 mexe na linha de cima) e some na B pela regra do hero. -->
+  <style>html:not(.hon-b) [data-hon="b"],html.hon-b [data-hon="a"],html.hon-b section.hero .text-center>p+p:not([data-hon]){display:none!important}</style>
+  <script src="/shared/ab-honesta.js?v=hon1" data-pagina="pg-pt" data-endpoint="https://funis-production.up.railway.app/ab/honesta"></script>
 </head>
 <body>
 
@@ -2079,6 +2082,7 @@
       <div class="text-center" style="margin-bottom:8px">
         <p style="font-size:1rem;font-weight:700;margin-bottom:4px;line-height:1.4">Black November: a partir de <span style="color:#00AFF0;font-weight:900">R$ 19,90</span> &middot; Pack completo <span style="color:#00AFF0;font-weight:900;font-size:1.3rem">R$ 27,90</span> <span style="color:#999;font-weight:600">(era <s style="color:hsl(0,84%,60%)">R$ 79</s>)</span> &middot; <span style="color:#00AFF0;font-weight:900">+2.000 créditos de bônus</span></p>
         <p style="color:#9acbe6;font-size:.8rem;margin-bottom:14px">Pagamento único · Acesso imediato · Garantia de 7 dias</p>
+        <p data-hon="b" style="color:#9acbe6;font-size:.8rem;margin-bottom:14px">Pagamento único do pack · Acesso imediato · Garantia de 7 dias</p>
         <a href="#offer" class="cta-btn">DESBLOQUEAR MINHA MODELO IA AGORA →</a>
         <p style="margin-top:10px"><a href="#offer" style="color:#9acbe6;font-size:.85rem;text-decoration:underline">Ver o plano de R$ 19,90</a></p>
       </div>
@@ -2136,7 +2140,7 @@
       <div class="reveal from-up" data-delay="300" style="margin-top:24px">
         <div style="background:linear-gradient(135deg,rgba(0,175,240,.1),rgba(0,175,240,.05));border-left:3px solid #00AFF0;border-radius:8px;padding:16px;text-align:left">
           <p style="font-size:.9rem;font-weight:700;color:#fff;margin-bottom:4px">O problema nunca foi a IA. Foi você usando as IAs censuradas e os prompts errados.</p>
-          <p style="font-size:.8rem;color:#b3b3b3">Com a IA SEM CENSURA certa + os prompts validados, você gera sua modelo +18 hiper-realista com o mesmo rosto toda vez, pronta pra Fanvue, OnlyFans, Privacy e Fansly — sem pagar assinatura e sem nunca mostrar o seu rosto.</p>
+          <p style="font-size:.8rem;color:#b3b3b3">Com a IA SEM CENSURA certa + os prompts validados, você gera sua modelo +18 hiper-realista com o mesmo rosto toda vez, pronta pra Fanvue, OnlyFans, Privacy e Fansly — <span data-hon="a">sem pagar assinatura</span><span data-hon="b">sem precisar de assinatura pra começar</span> e sem nunca mostrar o seu rosto.</p>
         </div>
       </div>
     </div>
@@ -2481,8 +2485,8 @@
             <div class="info">
               <h3><span>BÔNUS 3: TUTORIAL COMPLETO DA IA SEM CENSURA</span></h3>
               <p>Passo a passo em vídeo: como criar sua modelo +18 do zero, manter o mesmo rosto e corpo em toda
-                geração, gerar packs PPV em série e subir tudo no Fanvue, OnlyFans, Privacy ou Fansly. Tudo de
-                graça, sem pagar assinatura de nenhuma ferramenta — e sem ninguém saber que é você por trás.</p>
+                geração, gerar packs PPV em série e subir tudo no Fanvue, OnlyFans, Privacy ou Fansly. <span data-hon="a">Tudo de
+                graça, sem pagar assinatura de nenhuma ferramenta</span><span data-hon="b">300+ prompts e 38 gerações grátis (2 por modelo, 18+ incluso) no The AI Model Lab pra começar, depois créditos se quiser mais</span> — e sem ninguém saber que é você por trás.</p>
               <div class="prices"><span class="old">R$ 27</span><span class="free">GRÁTIS</span></div>
             </div>
           </div>
@@ -2693,7 +2697,7 @@
                 <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
                     <path d="M20 6L9 17l-5-5"></path>
                   </svg></div>
-                <p><strong>Acesso à IA SEM CENSURA</strong> 🔥</p>
+                <p><span data-hon="a"><strong>Acesso à IA SEM CENSURA</strong></span><span data-hon="b"><strong>38 gerações grátis no The AI Model Lab</strong> (2 por modelo, 18+ incluso)</span> 🔥</p>
               </div>
               <div class="offer-item">
                 <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
@@ -2852,9 +2856,9 @@
         </details>
         <details class="faq-item">
           <summary>Preciso pagar assinatura de alguma IA?</summary>
-          <div class="answer">Não. A IA SEM CENSURA que a gente usa é gratuita (tem um plano free generoso). No tutorial mostramos como
+          <div class="answer"><span data-hon="a">Não. A IA SEM CENSURA que a gente usa é gratuita (tem um plano free generoso). No tutorial mostramos como
             acessar passo a passo, quantas gerações por dia dá pra fazer e como escalar caso
-            queira mais volume. Você não precisa do Midjourney, do Leonardo nem de nenhuma assinatura cara.</div>
+            queira mais volume. Você não precisa do Midjourney, do Leonardo nem de nenhuma assinatura cara.</span><span data-hon="b">Não precisa de assinatura para começar: sua compra inclui 38 gerações grátis (2 por modelo, 18+ incluso) no The AI Model Lab, nossa plataforma sem censura, com o mesmo e-mail. Depois, se quiser mais, você compra créditos ou um plano.</span></div>
         </details>
         <details class="faq-item">
           <summary>Isso é legal? É deepfake?</summary>
