@@ -5,6 +5,8 @@
  * ref/aff/convite) e o referrer é de fora, acrescenta utm_source=<rede derivada do host>&utm_medium=referral na URL
  * (history.replaceState, sem recarregar). A UTMify então lê essas UTMs e leva ao checkout no lugar de "organic".
  *  - UTM real sempre vence: com qualquer parâmetro na URL, nada muda (anúncio da Meta chega com utm_ e fbclid).
+ *  - Também não mexe quando a UTMify já guardou origem válida no localStorage (ela guarda utm_*, xcod e src por 7 dias,
+ *    chave + chave_exp, e lê a URL ANTES do storage): quem veio do anúncio e volta sem parâmetro segue contando como Meta.
  *  - Nunca mexe em src (A/B honesta, afiliada aff_CODIGO) nem em utm_term (A/B do C12).
  *  - Interruptor: MODO. 'on' = liga · 'off' = desliga (a página fica como antes).
  */
@@ -43,6 +45,8 @@
   // Qualquer um destes na URL = a origem já está marcada (anúncio, A/B, afiliada, convite): não mexe.
   // xcod e sck também contam porque a UTMify os trata como parâmetro de origem.
   var ORIGIN_PARAMS = /(^|[?&])(utm_source|utm_medium|utm_campaign|utm_content|utm_term|src|fbclid|gclid|ttclid|ref|aff|convite|xcod|sck)(=|&|$)/i;
+  // Mesma lista que a UTMify persiste (window.paramsList do latest.js, lido em 30/11).
+  var UTMIFY_STORED_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'xcod', 'src'];
 
   function sourceFromReferrer(referrer) {
     if (!referrer || typeof referrer !== 'string') return null;
@@ -58,6 +62,28 @@
     return clean || null;
   }
 
+  // true = a UTMify ainda tem alguma origem guardada e não vencida. Regra de validade copiada dela (s() do latest.js):
+  // _exp ausente ou no passado = vencido; _exp ilegível conta como válido lá (Invalid Date < agora é false), então aqui
+  // também. Storage bloqueado, ausente ou que explode = false (segue só pela URL, como antes).
+  function hasStoredUtmifyOrigin() {
+    var storage;
+    try { storage = global.localStorage; } catch (e) { return false; }
+    if (!storage || typeof storage.getItem !== 'function') return false;
+    var now = new Date();
+    for (var i = 0; i < UTMIFY_STORED_KEYS.length; i++) {
+      try {
+        var key = UTMIFY_STORED_KEYS[i];
+        var value = storage.getItem(key);
+        if (!value) continue;
+        var expiresAt = storage.getItem(key + '_exp');
+        if (!expiresAt) continue;
+        if (new Date(expiresAt) < now) continue;
+        return true;
+      } catch (e) { /* chave ilegível: tenta a próxima */ }
+    }
+    return false;
+  }
+
   function applyReferrerOrigin() {
     if (MODO !== 'on') return;
     var location = global.location;
@@ -65,6 +91,7 @@
     if (!location || !history || typeof history.replaceState !== 'function') return;
     var search = String(location.search || '');
     if (ORIGIN_PARAMS.test(search)) return;
+    if (hasStoredUtmifyOrigin()) return;
     var source = sourceFromReferrer(global.document && global.document.referrer);
     if (!source) return;
     var added = 'utm_source=' + encodeURIComponent(source) + '&utm_medium=' + REFERRAL_MEDIUM;
