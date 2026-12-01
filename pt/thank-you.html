@@ -309,7 +309,7 @@
 
     <p class="pay-once">✓ Pagamento único · seu pra sempre · não é assinatura</p>
 
-    <!-- RÉGUA DO PACK (3 passos): prompts na Academy · 38 gerações na plataforma com o MESMO e-mail · bônus do 8º dia automático -->
+    <!-- RÉGUA DO PACK (2 passos): prompts na Academy · 38 gerações na plataforma com o MESMO e-mail. O passo 3 (bônus de 2.000 no 8º dia) saiu em 01/12: compra aprovada de 01/12 em diante não recebe (cockpit pack-bonus-text.ts) -->
     <div class="steps">
       <div class="step prompts">
         <div class="step-ico" aria-hidden="true">📚<span class="step-num">1</span></div>
@@ -329,17 +329,7 @@
           <a id="step-cadastro" class="step-btn" href="https://www.theaimodelab.com/pt-br/login?modo=cadastro&amp;utm_source=promptsgoat&amp;utm_medium=thank-you&amp;utm_campaign=pack300-pt&amp;utm_content=regua-3-passos" target="_blank" rel="noopener">Criar minha conta →</a>
         </div>
       </div>
-
-      <div class="step bonus">
-        <div class="step-ico" aria-hidden="true">🗓️<span class="step-num">3</span></div>
-        <div>
-          <h3>+2.000 créditos de fidelidade <span data-bonus-d8-dia>em 8 dias</span></h3>
-          <p>Entram sozinhos na conta com o mesmo e-mail. Você não precisa fazer nada.</p>
-          <span class="step-auto">✓ Automático · entram sozinhos</span>
-        </div>
-      </div>
     </div>
-    <script>(function(){try{var d=new Date(Date.now()+8*864e5);var t='no dia '+('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2);var el=document.querySelectorAll('[data-bonus-d8-dia]');for(var i=0;i<el.length;i++)el[i].textContent=t;}catch(e){}})();</script>
     <!-- O PT não tem campo de e-mail como o ES/EN: o botão do passo 2 herda o e-mail da compra quando ele vem na URL. -->
     <script>(function(){try{var a=document.getElementById('step-cadastro');if(!a)return;var p=new URLSearchParams(window.location.search);var v=(p.get('email')||p.get('customer_email')||'').trim();if(v.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))a.href=a.href+'&email='+encodeURIComponent(v);}catch(e){}})();</script>
 
@@ -386,16 +376,6 @@
           <div class="val">Cadastre-se com o mesmo e-mail do checkout e o bônus é ativado sozinho</div>
         </div>
       </div>
-
-      <!-- BÔNUS DO 8º DIA (cockpit suporte.pack_bonus_d8, dono 12/11): 2.000 créditos depois da garantia, só para compra ativa -->
-      <div class="field">
-        <div class="ico">🗓️</div>
-        <div class="body">
-          <div class="lbl">Bônus de fidelidade do 8º dia</div>
-          <div class="val"><strong>+2.000 créditos</strong> <strong data-bonus-d8>em 8 dias</strong>: até 10 fotos sem censura ou 5 vídeos curtos da sua modelo. Entram sozinhos na conta com o mesmo e-mail (compra ativa nessa data).</div>
-        </div>
-      </div>
-      <script>(function(){try{var d=new Date(Date.now()+8*864e5);var t='no dia '+('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2);var el=document.querySelectorAll('[data-bonus-d8]');for(var i=0;i<el.length;i++)el[i].textContent=t;}catch(e){}})();</script>
 
       <a href="https://www.theaimodelab.com/pt-br/login?utm_source=promptsgoat&amp;utm_medium=thank-you&amp;utm_campaign=pack300-pt" target="_blank" rel="noopener" class="login-btn taml">Criar minha conta e ativar o bônus →</a>
       <p class="tiny">Já tinha conta com esse e-mail? Chama a gente no WhatsApp que ativamos na mão.</p>
