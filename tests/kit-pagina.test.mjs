@@ -51,6 +51,17 @@ check('KIT_CHECKOUT_URL declarado uma vez só e o link do Kit não aparece em ou
   assert.match(kitHtml, /<a href="#offer" data-ckt="kit" class="offer-card featured kit-card"/);
 });
 
+check('link do Kit é o checkout de produção (PPU38CQI7RD), sem placeholder', () => {
+  assert.ok(kitHtml.includes("var KIT_CHECKOUT_URL = 'https://checkout.centerpag.com/pay/PPU38CQI7RD';"));
+  assert.ok(!kitHtml.includes('KIT_PENDENTE'), 'placeholder KIT_PENDENTE ainda na página');
+});
+
+check('página do Kit carrega o kit-comprador.js em modo kit (pós-compra sem upsell repetido)', () => {
+  const tag = '<script src="/shared/kit-comprador.js?v=kit1" data-modo="kit"></script>';
+  assert.equal(kitHtml.split(tag).length - 1, 1);
+  assert.ok(kitHtml.indexOf(tag) < kitHtml.indexOf('</head>'));
+});
+
 check('clique no Kit manda ClickCheckout kit_4790 com 47.90 USD', () => {
   assert.ok(
     kitHtml.includes("fbq('trackCustom','ClickCheckout',{content_name:'Complete Kit',content_category:'kit_4790',value:47.90,currency:'USD'})")

@@ -1,0 +1,108 @@
+// Teste do shared/kit-comprador.js (escada 12,99/47,90): quem clicou no Complete Kit não vê upsell do que já tem.
+// Roda com: node tests/kit-comprador.test.mjs
+// Cobre: clique no Kit grava o cookie (domínio .promptsgoat.com, 2 h), clique no Pack apaga, upsell com o cookie consome e
+// vai ao thank-you com a mesma query string, upsell sem o cookie fica, e as 2 páginas de upsell carregam o script no <head>.
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+
+const repoRoot = fileURLToPath(new URL('..', import.meta.url));
+const scriptCode = readFileSync(join(repoRoot, 'shared/kit-comprador.js'), 'utf8');
+
+let passed = 0;
+function check(name, fn) {
+  fn();
+  passed += 1;
+  console.log('ok -', name);
+}
+
+// Navegador mínimo: cookie como o document.cookie real (grava um por vez, lê "a=1; b=2"), location com replace e listeners.
+function makeBrowser({ modo, hostname = 'www.promptsgoat.com', search = '', cookies = {} }) {
+  const jar = new Map(Object.entries(cookies));
+  const writes = [];
+  const listeners = [];
+  const replaced = [];
+  const document = {
+    currentScript: { getAttribute: (name) => (name === 'data-modo' ? modo : null) },
+    get cookie() { return [...jar].map(([key, value]) => `${key}=${value}`).join('; '); },
+    set cookie(raw) {
+      writes.push(raw);
+      const [pair, ...attrs] = raw.split(';').map((part) => part.trim());
+      const [key, value] = pair.split('=');
+      const maxAge = attrs.find((attr) => attr.startsWith('max-age='));
+      if (maxAge && Number(maxAge.split('=')[1]) <= 0) jar.delete(key);
+      else jar.set(key, value);
+    },
+    addEventListener: (type, handler, capture) => listeners.push({ type, handler, capture }),
+  };
+  const location = { hostname, protocol: 'https:', search, replace: (url) => replaced.push(url) };
+  const window = {};
+  vm.runInNewContext(scriptCode, { window, document, location });
+  return { jar, writes, listeners, replaced, window };
+}
+const clickOn = (browser, ckt) => {
+  const link = { getAttribute: (name) => (name === 'data-ckt' ? ckt : null) };
+  const target = { closest: (selector) => (selector === 'a[data-ckt]' ? link : null) };
+  for (const listener of browser.listeners.filter((item) => item.type === 'click')) listener.handler({ target });
+};
+
+check('na página do kit, clique no Kit grava pg_kit=1 por 2 h no domínio .promptsgoat.com', () => {
+  const browser = makeBrowser({ modo: 'kit' });
+  assert.equal(browser.listeners.length, 1);
+  assert.equal(browser.listeners[0].capture, true, 'listener em captura (antes de qualquer stopPropagation da página)');
+  clickOn(browser, 'kit');
+  assert.equal(browser.jar.get('pg_kit'), '1');
+  const write = browser.writes.at(-1);
+  assert.match(write, /max-age=7200/);
+  assert.match(write, /domain=\.promptsgoat\.com/);
+  assert.match(write, /path=\//);
+  assert.match(write, /Secure/);
+});
+
+check('clique no Pack (ou outro plano) apaga o cookie: quem desistiu do Kit e levou o Pack vê os upsells', () => {
+  const browser = makeBrowser({ modo: 'kit', cookies: { pg_kit: '1' } });
+  clickOn(browser, 'complete');
+  assert.equal(browser.jar.has('pg_kit'), false);
+});
+
+check('clique fora de a[data-ckt] não mexe no cookie', () => {
+  const browser = makeBrowser({ modo: 'kit' });
+  for (const listener of browser.listeners) listener.handler({ target: { closest: () => null } });
+  assert.equal(browser.writes.length, 0);
+});
+
+check('fora do promptsgoat.com (preview da Vercel) o cookie sai sem domain (senão o navegador recusa)', () => {
+  const browser = makeBrowser({ modo: 'kit', hostname: 'promptgoat-git-x.vercel.app' });
+  clickOn(browser, 'kit');
+  assert.doesNotMatch(browser.writes.at(-1), /domain=/);
+});
+
+check('upsell com o cookie: consome e vai ao thank-you com a mesma query string', () => {
+  const browser = makeBrowser({ modo: 'upsell', search: '?email=a%40b.com&utm_source=FB', cookies: { pg_kit: '1' } });
+  assert.deepEqual(browser.replaced, ['/en/thank-you.html?email=a%40b.com&utm_source=FB']);
+  assert.equal(browser.jar.has('pg_kit'), false, 'cookie tem de ser consumido (compra seguinte do Pack vê os upsells)');
+});
+
+check('upsell sem o cookie (comprador do Pack): fica na página', () => {
+  const browser = makeBrowser({ modo: 'upsell', cookies: { outro: 'x' } });
+  assert.deepEqual(browser.replaced, []);
+});
+
+check('cookie com outro valor não conta como Kit', () => {
+  const browser = makeBrowser({ modo: 'upsell', cookies: { pg_kit: '0' } });
+  assert.deepEqual(browser.replaced, []);
+});
+
+check('as 2 páginas de upsell carregam o script em modo upsell dentro do <head>, antes das UTMs', () => {
+  for (const page of ['en/upsell-account-shield.html', 'en/upsell-facial-consistency.html']) {
+    const html = readFileSync(join(repoRoot, page), 'utf8');
+    const tag = '<script src="/shared/kit-comprador.js?v=kit1" data-modo="upsell"></script>';
+    assert.equal(html.split(tag).length - 1, 1, `${page} sem a tag (ou repetida)`);
+    assert.ok(html.indexOf(tag) < html.indexOf('</head>'), `${page}: tag fora do <head>`);
+    assert.ok(html.indexOf(tag) < html.indexOf('ref-origem.js'), `${page}: tag depois dos scripts de rastreio`);
+  }
+});
+
+console.log(`\n${passed} verificações ok`);
