@@ -2,7 +2,7 @@
 // Roda com: node tests/kit-pagina.test.mjs
 // Cobre: todo arquivo local referenciado existe no disco (a página mora em /en/kit/, então nada relativo pode sobrar),
 // o link do Kit sai de um único KIT_CHECKOUT_URL, o script de variante do checkout (FORCE) não sobrescreve o Kit,
-// o order bump de vídeo saiu, noindex + canonical, a soma dos preços riscados bate com o "worth" e nenhum claim de "700 image prompts".
+// o order bump de vídeo saiu, noindex sem canonical, a soma dos preços riscados bate com o "worth" e nenhum claim de "700 image prompts".
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
@@ -103,9 +103,9 @@ check('CTAs e barra fixa seguem rolando até #offer', () => {
   assert.ok(kitHtml.includes('id="offer"'));
 });
 
-check('noindex + canonical para /en/', () => {
+check('noindex e SEM canonical (noindex + canonical manda sinal contraditório ao Google e pode tirar a /en/ do índice)', () => {
   assert.ok(kitHtml.includes('<meta name="robots" content="noindex">'));
-  assert.ok(kitHtml.includes('<link rel="canonical" href="https://promptsgoat.com/en/">'));
+  assert.ok(!/<link[^>]+rel="canonical"/i.test(kitHtml), 'canonical junto com noindex');
   assert.ok(!/<base\b/i.test(kitHtml), '<base> quebra as âncoras #offer');
 });
 
