@@ -1,6 +1,5 @@
 /*
- * Analytics (03/12/2026): fora dos domínios próprios, avisa assets.theaimodelab.com/b/px.gif.
- * Não bloqueia, não redireciona, não muda nada na tela.
+ * Analytics leve (1 pixel). Não bloqueia, não redireciona, não muda nada na tela.
  */
 (function () {
   try {
