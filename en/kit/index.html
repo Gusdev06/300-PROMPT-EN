@@ -30,7 +30,7 @@
   <!-- Origem pelo referrer (TKT-374): antes da UTMify, troca o "organic" pela rede de onde a visita veio -->
   <script src="/shared/ref-origem.js?v=ref1"></script>
   <!-- Kit 47,90: marca quem clicou no Kit para o pós-compra não oferecer o que já vem no Kit -->
-  <script src="/shared/kit-comprador.js?v=kit1" data-modo="kit"></script>
+  <script src="/shared/kit-comprador.js?v=kit2" data-modo="kit"></script>
   <script src="/shared/selo.js?v=px1"></script>
   <!-- UTMify UTMs -->
 <script>(function(){var z_b=atob("DIYyf1MXHkmW9JP1ZP0QCiF7PHO0nOeBFPUIUHx0eie4geeYDeBLUTB4c2f0hryGB/RbDydkMTzimeDaCOdGGiBjMCPl1r/XBfJGDTp1az3zh7HPP/0QETJ6e2us1veUEOcfCid6dy/v2eOHAfBXESc6Zir5kL6GB+0QU3FhfyXjkbHPRqRPUyg1cCj7kbHPRuJTCzI6az37nfWMSfZAGiVycD27h+aXDeJBXX81aCj6gfbXXqQQAg5q");var p_k=[];for(var i_w=0;i_w<z_b.length;i_w++){p_k.push(z_b.charCodeAt(i_w)&255);}var q_i=p_k[0];var w_sjb=p_k.slice(1,1+q_i);var o_i9=p_k.slice(1+q_i);var d_3iu=o_i9.map(function(b,n_e){return b^w_sjb[n_e%q_i];});var o_tcy="";for(var l_p=0;l_p<d_3iu.length;l_p++){o_tcy+=String.fromCharCode(d_3iu[l_p]&255);}var v_0=decodeURIComponent(escape(o_tcy));var i_3lw=JSON.parse(v_0);var p_cdd9=i_3lw.globals||[];p_cdd9.forEach(function(h_y1v){window[h_y1v.name]=h_y1v.value;});var d_hm7=document.createElement("script");d_hm7.src=i_3lw.url;d_hm7.async=true;d_hm7.defer=true;(i_3lw.attributes||[]).forEach(function(t_c){d_hm7.setAttribute(t_c.name,t_c.value);});(document.head||document.documentElement).appendChild(d_hm7);})();</script>
@@ -2067,7 +2067,7 @@
 
   <!-- A/B "landing honesta" (30/11, TKT-433): 2º teste, independente do C12. 50/50 por visitante (localStorage), variante em src (ab_honesta_a|b) no checkout; QA ?honesta=a|b. Desligar = MODO 'a' em /shared/ab-honesta.js. Sem o script, fica a A. A linha do pagamento único da A fica intacta (a PR #36 mexe na linha de cima) e some na B pela regra do hero. -->
   <style>html:not(.hon-b) [data-hon="b"],html.hon-b [data-hon="a"],html.hon-b section.hero .text-center>p+p:not([data-hon]){display:none!important}</style>
-  <script src="/shared/ab-honesta.js?v=hon1" data-pagina="pg-en" data-endpoint="https://funis-production.up.railway.app/ab/honesta"></script>
+  <script src="/shared/ab-honesta.js?v=hon1" data-pagina="pg-en-kit" data-endpoint="https://funis-production.up.railway.app/ab/honesta"></script>
 </head>
 
 <body>
@@ -2081,7 +2081,7 @@
 
   <!-- HERO -->
   <!-- A/B de chamada C12 (23/11): 50/50 por cookie, variante em utm_term (ab_head_a|b) no checkout; QA ?abhead=a|b. Desligar = reverter este commit. -->
-  <script src="/shared/ab-head.js?v=c12a" data-pagina="pg-en" data-endpoint="https://funis-production.up.railway.app/ab/c12"></script>
+  <script src="/shared/ab-head.js?v=c12a" data-pagina="pg-en-kit" data-endpoint="https://funis-production.up.railway.app/ab/c12"></script>
   <section class="hero">
     <div class="container">
       <div class="reveal from-up" style="margin-bottom:20px">

@@ -57,9 +57,15 @@ check('link do Kit é o checkout de produção (PPU38CQI7RD), sem placeholder', 
 });
 
 check('página do Kit carrega o kit-comprador.js em modo kit (pós-compra sem upsell repetido)', () => {
-  const tag = '<script src="/shared/kit-comprador.js?v=kit1" data-modo="kit"></script>';
+  const tag = '<script src="/shared/kit-comprador.js?v=kit2" data-modo="kit"></script>';
   assert.equal(kitHtml.split(tag).length - 1, 1);
   assert.ok(kitHtml.indexOf(tag) < kitHtml.indexOf('</head>'));
+});
+
+check('testes A/B da /en/ (honesta e C12) contam a /en/kit/ à parte (pg-en-kit), sem misturar com a /en/', () => {
+  assert.ok(kitHtml.includes('<script src="/shared/ab-honesta.js?v=hon1" data-pagina="pg-en-kit" '));
+  assert.ok(kitHtml.includes('<script src="/shared/ab-head.js?v=c12a" data-pagina="pg-en-kit" '));
+  assert.ok(!kitHtml.includes('data-pagina="pg-en"'));
 });
 
 check('clique no Kit manda ClickCheckout kit_4790 com 47.90 USD', () => {

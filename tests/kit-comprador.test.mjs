@@ -42,20 +42,20 @@ function makeBrowser({ modo, hostname = 'www.promptsgoat.com', search = '', cook
   vm.runInNewContext(scriptCode, { window, document, location });
   return { jar, writes, listeners, replaced, window };
 }
-const clickOn = (browser, ckt) => {
+const clickOn = (browser, ckt, type = 'click') => {
   const link = { getAttribute: (name) => (name === 'data-ckt' ? ckt : null) };
   const target = { closest: (selector) => (selector === 'a[data-ckt]' ? link : null) };
-  for (const listener of browser.listeners.filter((item) => item.type === 'click')) listener.handler({ target });
+  for (const listener of browser.listeners.filter((item) => item.type === type)) listener.handler({ target });
 };
 
-check('na página do kit, clique no Kit grava pg_kit=1 por 2 h no domínio .promptsgoat.com', () => {
+check('na página do kit, clique no Kit grava pg_kit=1 por 24 h no domínio .promptsgoat.com', () => {
   const browser = makeBrowser({ modo: 'kit' });
-  assert.equal(browser.listeners.length, 1);
-  assert.equal(browser.listeners[0].capture, true, 'listener em captura (antes de qualquer stopPropagation da página)');
+  assert.deepEqual(browser.listeners.map((item) => item.type).sort(), ['auxclick', 'click', 'contextmenu']);
+  assert.ok(browser.listeners.every((item) => item.capture === true), 'listeners em captura (antes de qualquer stopPropagation da página)');
   clickOn(browser, 'kit');
   assert.equal(browser.jar.get('pg_kit'), '1');
   const write = browser.writes.at(-1);
-  assert.match(write, /max-age=7200/);
+  assert.match(write, /max-age=86400/);
   assert.match(write, /domain=\.promptsgoat\.com/);
   assert.match(write, /path=\//);
   assert.match(write, /Secure/);
@@ -65,6 +65,25 @@ check('clique no Pack (ou outro plano) apaga o cookie: quem desistiu do Kit e le
   const browser = makeBrowser({ modo: 'kit', cookies: { pg_kit: '1' } });
   clickOn(browser, 'complete');
   assert.equal(browser.jar.has('pg_kit'), false);
+});
+
+check('abrir em nova aba (botão do meio = auxclick, toque longo/botão direito = contextmenu) também marca e limpa', () => {
+  const browser = makeBrowser({ modo: 'kit' });
+  clickOn(browser, 'kit', 'auxclick');
+  assert.equal(browser.jar.get('pg_kit'), '1');
+  clickOn(browser, 'complete', 'contextmenu');
+  assert.equal(browser.jar.has('pg_kit'), false);
+  clickOn(browser, 'kit', 'contextmenu');
+  assert.equal(browser.jar.get('pg_kit'), '1');
+});
+
+check('na /en/ (modo limpar) o cookie do Kit é apagado e nada redireciona', () => {
+  const browser = makeBrowser({ modo: 'limpar', cookies: { pg_kit: '1' } });
+  assert.equal(browser.jar.has('pg_kit'), false);
+  assert.deepEqual(browser.replaced, []);
+  assert.equal(browser.listeners.length, 0);
+  const clean = makeBrowser({ modo: 'limpar' });
+  assert.equal(clean.writes.length, 0, 'sem cookie não escreve nada');
 });
 
 check('clique fora de a[data-ckt] não mexe no cookie', () => {
@@ -98,11 +117,18 @@ check('cookie com outro valor não conta como Kit', () => {
 check('as 2 páginas de upsell carregam o script em modo upsell dentro do <head>, antes das UTMs', () => {
   for (const page of ['en/upsell-account-shield.html', 'en/upsell-facial-consistency.html']) {
     const html = readFileSync(join(repoRoot, page), 'utf8');
-    const tag = '<script src="/shared/kit-comprador.js?v=kit1" data-modo="upsell"></script>';
+    const tag = '<script src="/shared/kit-comprador.js?v=kit2" data-modo="upsell"></script>';
     assert.equal(html.split(tag).length - 1, 1, `${page} sem a tag (ou repetida)`);
     assert.ok(html.indexOf(tag) < html.indexOf('</head>'), `${page}: tag fora do <head>`);
     assert.ok(html.indexOf(tag) < html.indexOf('ref-origem.js'), `${page}: tag depois dos scripts de rastreio`);
   }
+});
+
+check('a /en/ (Pack) carrega o script em modo limpar no <head>', () => {
+  const html = readFileSync(join(repoRoot, 'en/index.html'), 'utf8');
+  const tag = '<script src="/shared/kit-comprador.js?v=kit2" data-modo="limpar"></script>';
+  assert.equal(html.split(tag).length - 1, 1);
+  assert.ok(html.indexOf(tag) < html.indexOf('</head>'));
 });
 
 console.log(`\n${passed} verificações ok`);
