@@ -340,7 +340,7 @@
 
     <p class="pay-once">✓ Pagamento unico · tuo per sempre · non è un abbonamento</p>
 
-    <!-- RÉGUA DO PACK (2 passos): prompts na Academy · 38 gerações na plataforma com o MESMO e-mail. O passo 3 (bônus de 2.000 no 8º dia) saiu em 01/12: compra aprovada de 01/12 em diante não recebe (cockpit pack-bonus-text.ts) -->
+    <!-- RÉGUA DO PACK (3 passos): prompts na Academy · 38 gerações na plataforma com o MESMO e-mail · bônus de Natal do 8º dia automático (compra até 25/12, dono 03/12; corte no cockpit pack-bonus-text.ts; tudo com data-natal some sozinho em 26/12 00h BRT) -->
     <div class="steps">
       <div class="step prompts">
         <div class="step-ico" aria-hidden="true">📚<span class="step-num">1</span></div>
@@ -360,7 +360,17 @@
           <a id="step-cadastro" class="step-btn" href="https://www.theaimodelab.com/it/login?modo=cadastro&amp;utm_source=promptsgoat&amp;utm_medium=thank-you&amp;utm_campaign=pack300-en&amp;utm_content=regua-3-pasos" target="_blank" rel="noopener">Crea il mio account →</a>
         </div>
       </div>
+
+      <div class="step bonus" data-natal>
+        <div class="step-ico" aria-hidden="true">🎄<span class="step-num">3</span></div>
+        <div>
+          <h3>+2.000 crediti fedeltà <span data-bonus-d8-dia>tra 8 giorni</span></h3>
+          <p>Arrivano da soli sull'account con la stessa email. Non devi fare niente.</p>
+          <span class="step-auto">✓ Automatico · li aggiungiamo noi</span>
+        </div>
+      </div>
     </div>
+    <script>(function(){try{var d=new Date(Date.now()+8*864e5);var g=d.getDate();var t=(g===8||g===11?"l'"+g:g===1?'il 1°':'il '+g)+' '+['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'][d.getMonth()];var el=document.querySelectorAll('[data-bonus-d8-dia]');for(var i=0;i<el.length;i++)el[i].textContent=t;}catch(e){}})();</script>
 
     <!-- TAML BONUS: platform account + free generations (same email as checkout) -->
     <div class="card taml">
@@ -380,6 +390,16 @@
         <input id="tm-email-input" type="email" inputmode="email" autocomplete="email" placeholder="tu@email.com" maxlength="254">
         <p class="tm-hint" id="tm-hint">Registrati con questa email e il bonus si attiva da solo.</p>
       </div>
+
+      <!-- BÔNUS DO 8º DIA (cockpit suporte.pack_bonus_d8, dono 12/11; presente de Natal até 25/12, dono 03/12): 2.000 créditos depois da garantia, só para compra ativa -->
+      <div class="field" data-natal>
+        <div class="ico">🎄</div>
+        <div class="body">
+          <div class="lbl">Bonus fedeltà dell'8° giorno</div>
+          <div class="val"><strong>+2.000 crediti</strong> <strong data-bonus-d8>tra 8 giorni</strong>: fino a 10 foto senza censura o 5 video brevi della tua modella. Arrivano da soli sull'account con la stessa email (per gli acquisti ancora attivi in quella data).</div>
+        </div>
+      </div>
+      <script>(function(){try{var d=new Date(Date.now()+8*864e5);var g=d.getDate();var t=(g===8||g===11?"l'"+g:g===1?'il 1°':'il '+g)+' '+['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'][d.getMonth()];var el=document.querySelectorAll('[data-bonus-d8]');for(var i=0;i<el.length;i++)el[i].textContent=t;}catch(e){}})();</script><script>(function(){try{if(Date.now()>=Date.parse('2026-12-26T03:00:00Z')){var el=document.querySelectorAll('[data-natal]');for(var i=0;i<el.length;i++)el[i].parentNode.removeChild(el[i]);}}catch(e){}})();</script>
 
       <a id="tm-cta" href="https://www.theaimodelab.com/it/login?modo=cadastro&utm_source=promptsgoat&utm_medium=thank-you&utm_campaign=pack300-en" target="_blank" rel="noopener" class="login-btn taml">
         Crea il mio account e prendi il bonus →
