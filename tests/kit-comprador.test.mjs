@@ -100,8 +100,13 @@ check('fora do promptsgoat.com (preview da Vercel) o cookie sai sem domain (sen�
 
 check('upsell com o cookie: consome e vai ao thank-you com a mesma query string', () => {
   const browser = makeBrowser({ modo: 'upsell', search: '?email=a%40b.com&utm_source=FB', cookies: { pg_kit: '1' } });
-  assert.deepEqual(browser.replaced, ['/en/thank-you.html?email=a%40b.com&utm_source=FB']);
+  assert.deepEqual(browser.replaced, ['/en/thank-you.html?email=a%40b.com&utm_source=FB&kit=1']);
   assert.equal(browser.jar.has('pg_kit'), false, 'cookie tem de ser consumido (compra seguinte do Pack vê os upsells)');
+});
+
+check('upsell com o cookie e sem query: vai ao thank-you com kit=1', () => {
+  const browser = makeBrowser({ modo: 'upsell', search: '', cookies: { pg_kit: '1' } });
+  assert.deepEqual(browser.replaced, ['/en/thank-you.html?kit=1']);
 });
 
 check('upsell sem o cookie (comprador do Pack): fica na página', () => {
@@ -117,7 +122,7 @@ check('cookie com outro valor não conta como Kit', () => {
 check('as 2 páginas de upsell carregam o script em modo upsell dentro do <head>, antes das UTMs', () => {
   for (const page of ['en/upsell-account-shield.html', 'en/upsell-facial-consistency.html']) {
     const html = readFileSync(join(repoRoot, page), 'utf8');
-    const tag = '<script src="/shared/kit-comprador.js?v=kit2" data-modo="upsell"></script>';
+    const tag = '<script src="/shared/kit-comprador.js?v=kit3" data-modo="upsell"></script>';
     assert.equal(html.split(tag).length - 1, 1, `${page} sem a tag (ou repetida)`);
     assert.ok(html.indexOf(tag) < html.indexOf('</head>'), `${page}: tag fora do <head>`);
     assert.ok(html.indexOf(tag) < html.indexOf('ref-origem.js'), `${page}: tag depois dos scripts de rastreio`);
@@ -126,7 +131,7 @@ check('as 2 páginas de upsell carregam o script em modo upsell dentro do <head>
 
 check('a /en/ (Pack) carrega o script em modo limpar no <head>', () => {
   const html = readFileSync(join(repoRoot, 'en/index.html'), 'utf8');
-  const tag = '<script src="/shared/kit-comprador.js?v=kit2" data-modo="limpar"></script>';
+  const tag = '<script src="/shared/kit-comprador.js?v=kit3" data-modo="limpar"></script>';
   assert.equal(html.split(tag).length - 1, 1);
   assert.ok(html.indexOf(tag) < html.indexOf('</head>'));
 });

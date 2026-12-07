@@ -31,7 +31,8 @@
 
   if (modo === 'upsell' && comprouKit()) {
     window.pgKit.limpar();
-    location.replace('/en/thank-you.html' + location.search);
+    // kit=1: o thank-you mostra o bloco do Kit (5 pacotes na área de membros) em vez da régua só do Pack
+    location.replace('/en/thank-you.html' + (location.search ? location.search + '&' : '?') + 'kit=1');
     return;
   }
 

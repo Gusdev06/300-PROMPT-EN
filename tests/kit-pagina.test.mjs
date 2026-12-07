@@ -57,7 +57,7 @@ check('link do Kit é o checkout de produção (PPU38CQI7RD), sem placeholder', 
 });
 
 check('página do Kit carrega o kit-comprador.js em modo kit (pós-compra sem upsell repetido)', () => {
-  const tag = '<script src="/shared/kit-comprador.js?v=kit2" data-modo="kit"></script>';
+  const tag = '<script src="/shared/kit-comprador.js?v=kit3" data-modo="kit"></script>';
   assert.equal(kitHtml.split(tag).length - 1, 1);
   assert.ok(kitHtml.indexOf(tag) < kitHtml.indexOf('</head>'));
 });
