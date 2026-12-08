@@ -354,7 +354,9 @@
       </ul>
       <a href="https://academy.perfectpay.com.br" target="_blank" rel="noopener" class="login-btn">Open my 5 packages →</a>
     </div>
-    <script>(function(){try{if(new URLSearchParams(location.search).get('kit')!=='1')return;var b=document.getElementById('kit-extra');if(b)b.hidden=false;var p=document.querySelector('.head p');if(p)p.textContent='Your Complete AI Model Kit is confirmed. Your 5 packages are below, plus 3 steps on the platform:';}catch(e){}})();</script>
+    <!-- 07/12: sem kit=1 (Kit comprado em outro navegador e upsells recusados), 1 linha leva aos 5 pacotes sem depender do cookie -->
+    <p id="kit-hint" style="text-align:center;margin:-4px 0 14px;font-size:14px"><a href="?kit=1" style="color:#7dffb0;text-decoration:underline">Bought the Complete AI Model Kit? Show my 5 packages →</a></p>
+    <script>(function(){try{var q=new URLSearchParams(location.search);var h=document.getElementById('kit-hint');if(q.get('kit')!=='1'){if(h){q.set('kit','1');h.querySelector('a').href='?'+q.toString();}return;}if(h)h.hidden=true;var b=document.getElementById('kit-extra');if(b)b.hidden=false;var p=document.querySelector('.head p');if(p)p.textContent='Your Complete AI Model Kit is confirmed. Your 5 packages are below, plus 3 steps on the platform:';}catch(e){}})();</script>
 
     <!-- RÉGUA DO PACK (3 passos): prompts na Academy · 38 gerações na plataforma com o MESMO e-mail · bônus de Natal do 8º dia automático (compra até 25/12, dono 03/12; corte no cockpit pack-bonus-text.ts; tudo com data-natal some sozinho em 26/12 00h BRT) -->
     <div class="steps">
