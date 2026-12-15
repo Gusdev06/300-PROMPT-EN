@@ -112,6 +112,14 @@
       transform: translateX(40px)
     }
 
+    /* No celular a entrada de lado alarga a página além da tela e empurra a barra de compra para fora */
+    @media(max-width:767px) {
+      .reveal.from-left,
+      .reveal.from-right {
+        transform: translateY(40px)
+      }
+    }
+
     .reveal.visible {
       opacity: 1;
       transform: none
