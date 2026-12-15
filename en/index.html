@@ -3005,8 +3005,9 @@
       }
       window.CKT_VARIANT=v;
       var set = (v==='B') ? B : A;
-      // Navegador em espanhol ou francês abre o MESMO checkout (mesmo plano, preço e bumps) com as telas na língua da
-      // cliente (15/12/2026). A CenterPag só traduz es e fr; as outras caem em inglês. 'off' = todo mundo em inglês.
+      // O checkout já escolhe a língua pelo país do IP (México abre em espanhol, França em francês). Falta quem lê es ou fr
+      // morando fora: hispânica nos EUA (inglês), francófona no Canadá (inglês), Nicarágua (português). Para essas, o
+      // MESMO checkout (plano, preço e bumps) abre na língua do navegador. 'off' = só a regra do IP (15/12/2026).
       var CKT_IDIOMA='on', CKT_LINGUAS={es:1,fr:1};
       var idioma=String((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0,2).toLowerCase();
       function noIdioma(url){

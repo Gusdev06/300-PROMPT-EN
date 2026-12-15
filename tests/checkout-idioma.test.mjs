@@ -1,4 +1,4 @@
-// Checkout de /en na língua do navegador (15/12/2026): es e fr ganham ?lang=, o resto segue em inglês.
+// Checkout de /en na língua do navegador (15/12/2026): es e fr ganham ?lang=, o resto segue a regra do IP.
 //   node --test tests/checkout-idioma.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
