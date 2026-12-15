@@ -3005,9 +3005,18 @@
       }
       window.CKT_VARIANT=v;
       var set = (v==='B') ? B : A;
+      // O checkout já escolhe a língua pelo país do IP (México abre em espanhol, França em francês). Falta quem lê es ou fr
+      // morando fora: hispânica nos EUA (inglês), francófona no Canadá (inglês), Nicarágua (português). Para essas, o
+      // MESMO checkout (plano, preço e bumps) abre na língua do navegador. 'off' = só a regra do IP (15/12/2026).
+      var CKT_IDIOMA='on', CKT_LINGUAS={es:1,fr:1};
+      var idioma=String((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0,2).toLowerCase();
+      function noIdioma(url){
+        if(CKT_IDIOMA!=='on' || !CKT_LINGUAS[idioma] || url.indexOf('checkout.centerpag.com')<0) return url;
+        return url+(url.indexOf('?')<0 ? '?' : '&')+'lang='+idioma;
+      }
       document.querySelectorAll('a[data-ckt]').forEach(function(a){
         var plan=a.getAttribute('data-ckt');
-        if(set[plan]) a.setAttribute('href', set[plan]);
+        if(set[plan]) a.setAttribute('href', noIdioma(set[plan]));
       });
       // marca a variante nos analytics pra leitura no Meta/GA (a venda é separada pela URL na UTMify)
       try{ fbq && fbq('trackCustom','CheckoutVariant',{variant:v}); }catch(e){}
