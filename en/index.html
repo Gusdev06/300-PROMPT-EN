@@ -2073,9 +2073,9 @@
   <!-- A/B "landing honesta" (30/11, TKT-433): 2º teste, independente do C12. 50/50 por visitante (localStorage), variante em src (ab_honesta_a|b) no checkout; QA ?honesta=a|b. Desligar = MODO 'a' em /shared/ab-honesta.js. Sem o script, fica a A. A linha do pagamento único da A fica intacta (a PR #36 mexe na linha de cima) e some na B pela regra do hero. -->
   <style>html:not(.hon-b) [data-hon="b"],html.hon-b [data-hon="a"],html.hon-b section.hero .text-center>p+p:not([data-hon]){display:none!important}</style>
   <script src="/shared/ab-honesta.js?v=hon1" data-pagina="pg-en" data-endpoint="https://funis-production.up.railway.app/ab/honesta"></script>
-  <!-- Presente de 2.000 créditos (dono 03/12 e 16/12/2026): data-natal = até 25/12; data-festas = de 26/12 a 04/01, e já agora para quem vem do anúncio de 700 (?n=700), que promete "até 4 de janeiro". Em 05/01 00h BRT some tudo (classe sem-presente). Mesmo corte do cockpit (pack-bonus-text.ts). -->
+  <!-- Presente de 2.000 créditos (dono 03/12 e 16/12/2026): data-natal = até 25/12; data-festas = de 26/12 a 04/01, e já agora para quem vem de anúncio que promete "até 4 de janeiro": o de 700 (?n=700) e o antiban (nome no utm_content). Em 05/01 00h BRT some tudo (classe sem-presente). Mesmo corte do cockpit (pack-bonus-text.ts). -->
   <style>html:not(.festas) [data-festas],html.festas [data-natal],html.sem-presente [data-natal],html.sem-presente [data-festas]{display:none!important}</style>
-  <script>(function(){var root=document.documentElement,now=Date.now();if(now>=Date.parse('2027-01-05T03:00:00Z'))root.classList.add('sem-presente');else if(now>=Date.parse('2026-12-26T03:00:00Z')||/[?&]n=700(?:&|$)/.test(location.search))root.classList.add('festas');})();</script>
+  <script>(function(){var root=document.documentElement,now=Date.now();if(now>=Date.parse('2027-01-05T03:00:00Z'))root.classList.add('sem-presente');else if(now>=Date.parse('2026-12-26T03:00:00Z')||/[?&]n=700(?:&|$)|[?&]utm_content=[^&]*antiban/i.test(location.search))root.classList.add('festas');})();</script>
   <!-- Oferta 700 (dono 16/12/2026): quem chega com ?n=700 lê 700+ na página inteira. Desligar = MODO 'off' em /shared/oferta-700.js. -->
   <script src="/shared/oferta-700.js?v=700a"></script>
 </head>
