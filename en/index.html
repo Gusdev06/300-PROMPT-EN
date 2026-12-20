@@ -2094,7 +2094,7 @@
   <script src="/shared/ab-head.js?v=c12a" data-pagina="pg-en" data-endpoint="https://funis-production.up.railway.app/ab/c12"></script>
   <section class="hero">
     <div class="container">
-      <div class="reveal from-up" style="margin-bottom:20px">
+      <div class="reveal from-up visible" style="margin-bottom:20px">
         <div class="text-center">
           <h1>
 
@@ -2111,7 +2111,7 @@
         <p data-hon="b" style="color:#9acbe6;font-size:.8rem;margin-bottom:14px">One-time payment for the pack · Instant access · 7-day guarantee</p>
         <a href="#offer" class="cta-btn">UNLOCK MY AI MODEL NOW →</a>
       </div>
-      <div class="reveal from-up" data-delay="200">
+      <div class="reveal from-up visible" data-delay="200">
         <div class="hero-carousel">
           <button class="hero-arrow prev" onclick="heroGoTo(window._heroIdx-1)">&#8249;</button>
           <button class="hero-arrow next" onclick="heroGoTo(window._heroIdx+1)">&#8250;</button>
@@ -2567,9 +2567,9 @@
         <p class="sub">All with the same face you created. Ultra-realistic images, video with real motion, and uncensored content.</p>
       </div>
       <div class="reveal from-up grid-ex">
-        <div class="cell"><span class="vtag">▶ video</span><video src="assets/video-1.mp4" poster="assets/thumb-0.webp" autoplay muted loop playsinline preload="metadata"></video></div>
-        <div class="cell"><span class="vtag">▶ video</span><video src="assets/video-2.mp4" poster="assets/thumb-1.webp" autoplay muted loop playsinline preload="metadata"></video></div>
-        <div class="cell"><span class="vtag">▶ video</span><video src="assets/video-3.mp4" poster="assets/thumb-3.webp" autoplay muted loop playsinline preload="metadata"></video></div>
+        <div class="cell"><span class="vtag">▶ video</span><video src="assets/video-1.mp4" poster="assets/thumb-0.webp" muted loop playsinline preload="none"></video></div>
+        <div class="cell"><span class="vtag">▶ video</span><video src="assets/video-2.mp4" poster="assets/thumb-1.webp" muted loop playsinline preload="none"></video></div>
+        <div class="cell"><span class="vtag">▶ video</span><video src="assets/video-3.mp4" poster="assets/thumb-3.webp" muted loop playsinline preload="none"></video></div>
         <div class="cell"><img src="assets/thumb-0.webp" alt="example" loading="lazy" /></div>
         <div class="cell"><img src="assets/thumb-1.webp" alt="example" loading="lazy" /></div>
         <div class="cell"><img src="assets/thumb-3.webp" alt="example" loading="lazy" /></div>
@@ -2724,7 +2724,7 @@
             </div>
           </div>
         </a>
-        <script>(function(){var vs=document.querySelectorAll('#video-bump video');if(!vs.length)return;if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;function play(v){if(v.preload==='none')v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){});}if(!('IntersectionObserver' in window)){vs.forEach(play);return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)play(e.target);else e.target.pause();});},{rootMargin:'200px 0px'});vs.forEach(function(v){io.observe(v);});})();</script>
+        <script>(function(){var vs=document.querySelectorAll('#video-bump video,.grid-ex video');if(!vs.length)return;if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;function play(v){if(v.preload==='none')v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){});}if(!('IntersectionObserver' in window)){vs.forEach(play);return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)play(e.target);else e.target.pause();});},{rootMargin:'200px 0px'});vs.forEach(function(v){io.observe(v);});})();</script>
       </div>
     </div>
   </section>
