@@ -266,10 +266,18 @@ fbq('init','1223791793200733');fbq('track','PageView');
 </div>
 <script>
 // Links de checkout da Dodo (UPI/INR), um por plano. Vazio = checkout ainda não aprovado: o botão mostra o aviso.
-var DODO_CHECKOUT = { basic: '', complete: '' };
+var DODO_CHECKOUT = {"basic":"","complete":""};
 var PRECO = { basic: 399, complete: 499 };
 (function () {
   var params = new URLSearchParams(location.search);
+  function lerCookie(nome) {
+    var partes = document.cookie ? document.cookie.split('; ') : [];
+    for (var i = 0; i < partes.length; i++) {
+      if (partes[i].indexOf(nome + '=') === 0) { try { return decodeURIComponent(partes[i].slice(nome.length + 1)); } catch (_) { return partes[i].slice(nome.length + 1); } }
+    }
+    return '';
+  }
+  // metadata_* do link vira metadata no webhook da Dodo (doc: integration-guide); o servidor usa fbp, fbc, page_url e user_agent na CAPI.
   function checkoutUrl(plano) {
     var base = DODO_CHECKOUT[plano];
     if (!base) return '';
@@ -279,6 +287,14 @@ var PRECO = { basic: 399, complete: 499 };
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].forEach(function (k) {
       if (params.get(k)) u.searchParams.set('metadata_' + k, params.get(k));
     });
+    u.searchParams.set('metadata_plan', plano);
+    var fbp = lerCookie('_fbp');
+    var fbc = lerCookie('_fbc');
+    if (!fbc && params.get('fbclid')) fbc = 'fb.1.' + Date.now() + '.' + params.get('fbclid');
+    if (fbp) u.searchParams.set('metadata_fbp', fbp);
+    if (fbc) u.searchParams.set('metadata_fbc', fbc);
+    u.searchParams.set('metadata_page_url', location.href.slice(0, 500));
+    if (navigator.userAgent) u.searchParams.set('metadata_user_agent', navigator.userAgent.slice(0, 250));
     return u.toString();
   }
   document.querySelectorAll('.js-buy').forEach(function (a) {
