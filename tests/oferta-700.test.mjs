@@ -95,7 +95,7 @@ test('o banner de 700 pesa menos de 200 KB', () => {
   assert.ok(statSync(new URL('../shared/pack-700.jpg', import.meta.url)).size < 200 * 1024);
 });
 
-test('prazo do presente: Natal até 25/12, festas até 04/01, nada depois; ?n=700 já vê festas', () => {
+test('prazo do presente: Natal até 25/12, festas até 04/01, nada depois; ?n=700 e anúncio antiban já veem festas', () => {
   for (const path of ['en/index.html', 'en/kit/index.html', 'es/index.html', 'it/index.html', 'pt/index.html']) {
     const html = read(path);
     const code = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((c) => c.includes('sem-presente'));
@@ -109,6 +109,11 @@ test('prazo do presente: Natal até 25/12, festas até 04/01, nada depois; ?n=70
     };
     assert.equal(classAt('2026-12-17T12:00:00Z'), '', path);
     assert.equal(classAt('2026-12-17T12:00:00Z', '?n=700&utm_source=FB'), 'festas', path);
+    // Anúncio de 300 com a frase antiban promete "until January 4" e chega sem ?n=700 (20/12/2026): quem diz é o nome dele no utm_content.
+    const antibanAd = '?utm_source=FB&utm_content=a02.27+%C2%B7+v-selfie+%C2%B7+C1+cj1+%C2%B7+b07+antiban+%C2%B7+300+%C2%B7+%2412.99%7C120252&fbclid=x';
+    assert.equal(classAt('2026-12-20T15:00:00Z', antibanAd), 'festas', path);
+    assert.equal(classAt('2027-01-05T03:00:00Z', antibanAd), 'sem-presente', path);
+    for (const other of ['?utm_content=campe%C3%A3+%238+loira', '?utm_term=antiban', '?utm_content=x&fbclid=antiban']) assert.equal(classAt('2026-12-20T15:00:00Z', other), '', `${path} ${other}`);
     assert.equal(classAt('2026-12-26T02:59:59Z'), '', path);
     assert.equal(classAt('2026-12-26T03:00:00Z'), 'festas', path);
     assert.equal(classAt('2027-01-05T02:59:59Z', '?n=700'), 'festas', path);
