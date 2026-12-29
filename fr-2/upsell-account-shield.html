@@ -44,7 +44,7 @@
   var COOKIE = 'taml_measure';
   var MAX_AGE = 60 * 60 * 24 * 180;
   var SEM_LUGAR = /^(UTC|GMT|Etc\/.*)$/;
-  var EUROPA_SEM_ACEITE = /^Europe\/(Moscow|Kaliningrad|Samara|Volgograd|Saratov|Ulyanovsk|Astrakhan|Kirov|Simferopol|Minsk|Istanbul|Kiev|Kyiv|Uzhgorod|Zaporozhye|Chisinau|Tiraspol)$/;
+  var EUROPA_SEM_ACEITE = /^Europe\/(Moscow|Kaliningrad|Samara|Volgograd|Saratov|Ulyanovsk|Astrakhan|Kirov|Simferopol|Minsk|Istanbul|Kiev|Kyiv|Uzhgorod|Zaporozhye|Chisinau|Tiraspol|Sarajevo|Skopje|Podgorica|Tirane)$/;
   var FORA_DA_EUROPA = /^(Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe|Faeroe)|Arctic\/Longyearbyen|Africa\/Ceuta|Asia\/(Nicosia|Famagusta)|America\/(Guadeloupe|Martinique|Cayenne|Marigot)|Indian\/(Reunion|Mayotte))$/;
   var CHAVES = /^(utm_(source|medium|campaign|content|term|id)|xcod|sck|src|lead(-[a-z]+)?)(_exp)?$|^utmify_fired_at:/;
   var CHECKOUT = /(^|\.)(centerpag\.com|perfectpay\.com\.br|mycheckoutt\.com|cakto\.com\.br)$/;
@@ -68,9 +68,8 @@
   }
   var escolhaDaCarga = '';
   function escolha() {
-    if (escolhaDaCarga) return escolhaDaCarga;
     var m = new RegExp('(?:^|; )' + COOKIE + '=([01])(?:;|$)').exec(d.cookie || '');
-    return m ? m[1] : '';
+    return m ? m[1] : escolhaDaCarga; // o cookie vem primeiro: a escolha pode ter mudado em outra aba
   }
   var pergunta = precisaDeAceite();
   function pode() {
@@ -154,7 +153,7 @@
     caixa.setAttribute('role', 'region');
     caixa.setAttribute('aria-label', t[0]);
     caixa.setAttribute('data-aceite-medicao', '');
-    caixa.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:2147483000;max-width:576px;margin:0 auto;padding:12px;box-sizing:border-box';
+    caixa.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:2147483600;max-width:576px;margin:0 auto;padding:12px;box-sizing:border-box';
     caixa.innerHTML = '<div style="background:#141416;border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px;color:#fff;text-align:left;box-shadow:0 24px 80px rgba(0,0,0,.6)">'
       + '<p style="margin:0;font:600 14px/1.4 system-ui,sans-serif;color:#fff"></p>'
       + '<p style="margin:6px 0 0;font:400 12px/1.55 system-ui,sans-serif;color:rgba(255,255,255,.74)"><span></span> <a target="_blank" rel="noopener" style="color:#fff;text-decoration:underline"></a></p>'
